@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Grocery Ordering App</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./assets/css/w3.css" />
+  <link rel="stylesheet" href="./assets/css/gapi.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    html,
+    body,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5 {
+      font-family: "Raleway", sans-serif;
+    }
+
+    .order-card {
+      transition: transform 0.3s;
+    }
+
+    .order-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    #itemsInput {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .form-section {
+      background-color: #f9f9f9;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+
+<body class="w3-light-grey">
+
+  <!-- Top container -->
+  <div class="w3-bar w3-top w3-orange w3-large" style="z-index: 4">
+    <button class="w3-bar-item w3-button w3-hide-large w3-hover-none w3-hover-text-light-grey" onclick="w3_open();">
+      <i class="fa fa-bars"></i> Menu
+    </button>
+    <span class="w3-bar-item w3-right">Grocery Ordering App</span>
+  </div>
+
+  <!-- Sidebar/menu -->
+  <nav class="w3-sidebar w3-collapse w3-green w3-animate-left" style="z-index: 3; width: 210px" id="mySidebar">
+    <br />
+    <div class="w3-container w3-row">
+      <div class="w3-col s4">
+        <img src="Rectangle-24-1.jpg" alt="User Avatar" class="w3-circle w3-margin-right" style="width: 46px" />
+      </div>
+      <div class="w3-col s8 w3-bar">
+        <span>Welcome, <strong>Mike</strong></span><br />
+      </div>
+    </div>
+    <hr />
+    <div class="w3-container">
+      <h5>Menu</h5>
+    </div>
+    <div class="w3-bar-block">
+      <a href="#" class="w3-bar-item w3-button w3-padding-16 w3-hide-large w3-dark-grey w3-hover-black"
+        onclick="w3_close()" title="close menu">
+        <i class="fa fa-remove fa-fw"></i> Close Menu
+      </a>
+      <a href="dashboard.html" class="w3-bar-item w3-button w3-padding"><i class="fa fa-dashboard"></i> Dashboard</a>
+      <a href="supMarket.html" class="w3-bar-item w3-button w3-padding"><i class="fas fa-store fa-fw"></i>
+        Super-Market</a>
+      <a href="customer.html" class="w3-bar-item w3-button w3-padding"><i class="fas fa-user"></i> Customer</a>
+      <a href="rider.html" class="w3-bar-item w3-button w3-padding"><i class="fas fa-motorcycle"></i> Dispatch Rider</a>
+      <a href="order.html" class="w3-bar-item w3-button w3-padding w3-orange"><i class="fas fa-shopping-cart"></i>
+        Ordering</a>
+    </div>
+  </nav>
+
+  <!-- Overlay for mobile -->
+  <div class="w3-overlay w3-hide-large w3-animate-opacity" onclick="w3_close()" style="cursor: pointer"
+    title="close side menu" id="myOverlay"></div>
+
+  <!-- Main content -->
+  <div class="w3-main" style="margin-left: 210px; margin-top: 43px">
+    <header class="w3-container w3-padding-16 w3-row">
+      <div class="w3-half">
+        <h3 class="w3-large"><b><i class="fas fa-shopping-cart"></i> Grocery Order Form</b></h3>
+      </div>
+      <div class="w3-half w3-right-align">
+        <button onclick="goBack()" class="w3-button w3-border w3-round w3-light-grey w3-hover-orange">
+          <i class="fa fa-arrow-left"></i> Back to Welcome Page
+        </button>
+      </div>
+    </header>
+
+    <div class="w3-row-padding w3-margin-bottom">
+      <div class="w3-container w3-white w3-padding-16 w3-card">
+
+        <!-- Order Form Section -->
+        <div class="form-section">
+          <h4 class="w3-text-green"><i class="fas fa-edit"></i> New Order</h4>
+          <form id="orderForm" class="w3-container w3-padding">
+            <div class="w3-row-padding">
+              <div class="w3-third w3-margin-bottom">
+                <label><b><i class="fas fa-user"></i> Customer</b></label>
+                <select class="w3-select w3-border" id="customerId" required>
+                  <option value="0">-- Select Customer --</option>
+                </select>
+              </div>
+              <div class="w3-third w3-margin-bottom">
+                <label><b><i class="fas fa-store"></i> Supermarket</b></label>
+                <select class="w3-select w3-border" id="supermarketId" required>
+                  <option value="0">-- Select Supermarket --</option>
+                </select>
+              </div>
+              <div class="w3-third w3-margin-bottom">
+                <label><b><i class="fas fa-motorcycle"></i> Dispatch Rider</b></label>
+                <select class="w3-select w3-border" id="dispatchId" required>
+                  <option value="0">-- Select Rider --</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="w3-margin-bottom">
+              <label><b><i class="fas fa-shopping-basket"></i> Items (comma separated)</b></label>
+              <textarea class="w3-input w3-border" id="items" placeholder="Example: 2kg Rice, 1L Milk, 12 Eggs"
+                required></textarea>
+            </div>
+
+            <div class="w3-row-padding w3-margin-bottom">
+              <div class="w3-half w3-margin-bottom">
+                <label><b><i class="fas fa-money-bill-wave"></i> Order Total ($)</b></label>
+                <input class="w3-input w3-border" type="number" min="0" step="0.01" id="totalAmount" placeholder="0.00"
+                  required />
+              </div>
+              <div class="w3-half w3-margin-bottom">
+                <label><b><i class="fas fa-truck"></i> Delivery Fee ($)</b></label>
+                <input class="w3-input w3-border" type="number" min="0" step="0.01" id="dispatchAmount"
+                  placeholder="0.00" required />
+              </div>
+            </div>
+
+            <button type="submit" class="w3-button w3-green w3-round w3-block w3-padding">
+              <i class="fas fa-paper-plane"></i> Place Order
+            </button>
+          </form>
+        
+
+
+        </div>
+
+        <!-- Notification -->
+        <div id="notification" class="w3-panel w3-green w3-text-white w3-center w3-padding w3-round-large w3-margin-top"
+          style="display:none;"></div>
+
+        
+
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/placeOrder.js"></script>
+</body>
+
+</html>

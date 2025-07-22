@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Grocery Ordering App</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./assets/css/w3.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #4CAF50, #FF9800);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+      opacity: 0;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.3);
+    }
+
+    .icon {
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+
+    .w3-title {
+      font-size: 36px;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+
+    .w3-subtitle {
+      font-size: 18px;
+      color: #f3f3f3;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .top-right-btn {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+    }
+
+    footer {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      text-align: center;
+      padding: 12px;
+      background-color: rgba(255, 255, 255, 0.3);
+      font-size: 14px;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+
+  
+
+  <div class="w3-container w3-center w3-padding-64">
+    <h1 class="w3-title">Welcome to your Grocery Ordering App</h1>
+    <p class="w3-subtitle">Choose a section to begin</p>
+  </div>
+
+  <div class="w3-row-padding w3-center w3-padding-large" style="max-width: 1100px; margin: auto;">
+
+    <div class="w3-quarter w3-margin-bottom ">
+      <div class="card" onclick="location.href='addSupMarket.html'">
+        <i class="fas fa-store icon w3-text-green"></i>
+        <p class="w3-large"> Super-Market</p>
+      </div>
+    </div>
+
+    <div class="w3-quarter w3-margin-bottom">
+      <div class="card" onclick="location.href='addCustomer.html'">
+        <i class="fas fa-user icon w3-text-teal"></i>
+        <p class="w3-large">Customer</p>
+      </div>
+    </div>
+
+    <div class="w3-quarter w3-margin-bottom">
+      <div class="card" onclick="location.href='addRider.html'">
+        <i class="fas fa-motorcycle icon w3-text-orange"></i>
+        <p class="w3-large">Dispatch Rider</p>
+      </div>
+    </div>
+
+    <div class="w3-quarter w3-margin-bottom">
+      <div class="card" onclick="location.href='placeOrder.html'">
+        <i class="fas fa-shopping-cart icon w3-text-red"></i>
+        <p class="w3-large">Place your Order Now</p>
+      </div>
+    </div>
+
+    <div class="centered w3-padding-32">
+      <button class="w3-button w3-white w3-border w3-round w3-hover-orange" onclick="location.href='dashboard.html'">
+        <i class="fas fa-sign-in-alt"></i> Go to dashboard
+      </button>
+    </div>
+
+  </div>
+
+  <footer>
+    &copy; 2025 Grocery Ordering App. Designed by Divine Ukoidem.
+  </footer>
+
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const cards = document.querySelectorAll(".card");
+      cards.forEach((card, i) => {
+        setTimeout(() => {
+          card.style.opacity = 1;
+          card.classList.add("w3-animate-opacity");
+        }, i * 200); 
+      });
+    });
+  </script>
+
+</body>
+</html>
